@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>English Grade Calculator for 1st & 2nd Year LMD</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+  <style>
+
+    :root {
+
+      --primary-color: #667eea;
+
+      --secondary-color: #764ba2;
+
+      --accent-color: #f093fb;
+
+      --success-color: #4ecdc4;
+
+      --warning-color: #ffe66d;
+
+      --danger-color: #ff6b6b;
+
+      --dark-color: #2d3748;
+
+      --light-color: #f7fafc;
+
+      --text-color: #2d3748;
+
+      --border-color: #e2e8f0;
+
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+
+      --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.15);
+
+      --border-radius: 12px;
+
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    }
+
+
+
+    * {
+
+      box-sizing: border-box;
+
+    }
+
+
+
+    body {
+
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      display: flex;
+
+      flex-direction: column;
+
+      min-height: 100vh;
+
+      color: var(--text-color);
+
+      line-height: 1.6;
+
+      margin: 0;
+
+      padding: 0;
+
+    }
+
+
+
+    .main-container {
+
+      background: rgba(255, 255, 255, 0.95);
+
+      backdrop-filter: blur(10px);
+
+      border-radius: var(--border-radius);
+
+      margin: 20px;
+
+      padding: 30px;
+
+      box-shadow: var(--shadow);
+
+      flex: 1;
+
+    }
+
+
+
+    .container {
+
+      max-width: 1400px;
+
+      margin: 0 auto;
+
+    }
+
+
+
+    h1, h2, h3, h4 {
+
+      color: var(--dark-color);
+
+      font-weight: 700;
+
+      margin-bottom: 1rem;
+
+    }
+
+
+
+    h1 {
+
+      font-size: 2.5rem;
+
+      text-align: center;
+
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+
+      -webkit-background-clip: text;
+
+      -webkit-text-fill-color: transparent;
+
+      background-clip: text;
+
+      margin-bottom: 0.5rem;
+
+    }
+
+
+
+    h3 {
+
+      font-size: 1.4rem;
+
+      text-align: center;
+
+      color: var(--secondary-color);
+
+      font-weight: 500;
+
+    }
+
+
+
+    h4 {
+
+      font-size: 1.2rem;
+
+      text-align: center;
+
+      color: var(--text-color);
+
+      font-weight: 500;
+
+      margin-bottom: 2rem;
+
+    }
+
+
+
+    .control-card {
+
+      background: white;
+
+      border-radius: var(--border-radius);
+
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+      border: 1px solid var(--border-color);
+
+      transition: var(--transition);
+
+      overflow: hidden;
+
+    }
+
+
+
+    .control-card:hover {
+
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+
+      transform: translateY(-2px);
+
+    }
+
+
+
+    .control-card .card-body {
+
+      padding: 1.25rem;
+
+    }
+
+
+
+    .form-select {
+
+      border: 2px solid var(--border-color);
+
+      border-radius: 8px;
+
+      padding: 0.75rem 2.5rem 0.75rem 1rem; /* top, right, bottom, left */
+
+      font-size: 0.95rem;
+
+      transition: var(--transition);
+
+      background-color: white;
+
+    }
+
+
+
+    .form-select:focus {
+
+      border-color: var(--primary-color);
+
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+
+      outline: none;
+
+    }
+
+
+
+    /* Table Styles */
+
+    .table-container {
+
+      background: white;
+
+      border-radius: var(--border-radius);
+
+      overflow: hidden;
+
+      box-shadow: var(--shadow);
+
+      border: 1px solid var(--border-color);
+
+      margin: 2rem 0;
+
+    }
+
+
+
+    .table {
+
+      margin: 0;
+
+      font-size: 0.95rem;
+
+    }
+
+
+
+    .table thead th {
+
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+
+      color: white;
+
+      font-weight: 600;
+
+      padding: 1rem 0.75rem;
+
+      text-align: center;
+
+      border: none;
+
+      position: sticky;
+
+      top: 0;
+
+      z-index: 10;
+
+    }
+
+
+
+    .table tbody td {
+
+      padding: 1rem 0.75rem;
+
+      text-align: center;
+
+      vertical-align: middle;
+
+      border-color: var(--border-color);
+
+      transition: background-color 0.3s ease, opacity 0.3s ease;
+
+    }
+
+
+
+    .unit-1 { background-color: rgba(102, 126, 234, 0.08); }
+
+    .unit-2 { background-color: rgba(118, 75, 162, 0.08); }
+
+    .unit-3 { background-color: rgba(240, 147, 251, 0.08); }
+
+    .unit-4 { background-color: rgba(78, 205, 196, 0.08);  }
+
+
+
+    .form-control {
+
+      border: 2px solid var(--border-color);
+
+      border-radius: 10px;
+
+      padding: 0.85rem;
+
+      text-align: center;
+
+      font-size: 0.95rem;
+
+      transition: var(--transition);
+
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
+
+      font-weight: 500;
+
+    }
+
+
+
+    .form-control:focus {
+
+      border-color: var(--primary-color);
+
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+
+      outline: none;
+
+      transform: translateY(-2px);
+
+      background: #ffffff;
+
+    }
+
+
+
+    .form-control:disabled {
+
+      background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+
+      opacity: 0.7;
+
+      color: #64748b;
+
+    }
+
+
+
+    .toggle-container {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 0.5rem;
+
+    }
+
+
+
+    .toggle-switch {
+
+      position: relative;
+
+      display: inline-block;
+
+      width: 52px;
+
+      height: 28px;
+
+    }
+
+
+
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+
+
+
+    .slider {
+
+      position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+
+      background: linear-gradient(135deg, #e2e8f0, #cbd5e0);
+
+      transition: var(--transition); border-radius: 28px;
+
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    }
+
+
+
+    .slider:before {
+
+      position: absolute; content: ""; height: 20px; width: 20px;
+
+      left: 4px; bottom: 4px; background: white;
+
+      transition: var(--transition); border-radius: 50%;
+
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    }
+
+
+
+    input:checked + .slider { 
+
+      background: linear-gradient(135deg, var(--danger-color), #ff5252);
+
+    }
+
+
+
+    input:checked + .slider:before { transform: translateX(24px); }
+
+
+
+    .toggle-label {
+
+      font-size: 0.8rem; font-weight: 600;
+
+      color: var(--text-color); min-width: 24px;
+
+    }
+
+
+
+    .exam-toggle-container {
+
+      position: relative; display: flex;
+
+      align-items: center; gap: 0.5rem;
+
+    }
+
+
+
+    .exam-toggle {
+
+      background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+
+      border: 2px solid var(--border-color);
+
+      padding: 0.5rem; border-radius: 50%;
+
+      cursor: pointer; color: var(--primary-color); font-size: 1.1rem;
+
+      transition: var(--transition); display: flex; align-items: center;
+
+      justify-content: center; width: 36px; height: 36px;
+
+    }
+
+
+
+    .exam-toggle:hover {
+
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+
+      color: white;
+
+      transform: scale(1.1);
+
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+
+    }
+
+
+
+    .exam-toggle.disabled { 
+
+      background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+
+      color: #94a3b8 !important; cursor: not-allowed !important;
+
+      opacity: 0.5 !important; transform: none !important;
+
+      box-shadow: none !important;
+
+    }
+
+
+
+    .exam-toggle.active { 
+
+      background: linear-gradient(135deg, var(--danger-color), #dc2626);
+
+      color: white;
+
+      border-color: var(--danger-color);
+
+    }
+
+
+
+    /* Disabled Row Styling - Opacity moved to individual cells for finer control */
+
+    /* .disabled-row { opacity: 0.6; } */
+
+
+
+    .disabled-row td:nth-child(1), /* Status */
+
+    .disabled-row td:nth-child(2), /* Module */
+
+    .disabled-row td:nth-child(3), /* Coef */
+
+    .disabled-row td:nth-child(4), /* TD Grade */
+
+    .disabled-row td:nth-child(5), /* Exam Grade */
+
+    .disabled-row td:nth-child(6)  /* Module Grade */ {
+
+      background-color: rgba(231, 76, 60, 0.1) !important; 
+
+      opacity: 0.6; 
+
+    }
+
+    
+
+    tr.unit-4.disabled-row td:nth-child(7) { /* Unit Grade for single-module units */
+
+      background-color: rgba(231, 76, 60, 0.1) !important; 
+
+      opacity: 0.6; 
+
+    }
+
+
+
+    .unit-grade-specific-disabled { /* For rowspan Unit Grade when all its modules are off */
+
+      background-color: rgba(231, 76, 60, 0.1) !important; 
+
+      opacity: 0.6 !important; 
+
+    }
+
+
+
+    /* Visual cue for exam input disabled via toggle button */
+
+    .exam-disabled .form-control { 
+
+      position: relative;
+
+    }
+
+    .exam-disabled::after {
+
+      content: '';
+
+      position: absolute;
+
+      top: 0;
+
+      left: 0;
+
+      right: 0;
+
+      bottom: 0;
+
+      background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 107, 107, 0.05));
+
+      border-radius: 8px;
+
+      pointer-events: none;
+
+    }
+
+	
+
+    .exam-toggle-container .form-control {
+
+        position: relative; /* Needed if ::after is strictly for the input */
+
+        z-index: 1;
+
+    }
+
+    .exam-toggle-container .exam-toggle {
+
+        position: relative;
+
+        z-index: 6; /* Ensure button is above overlay */
+
+    }
+
+
+
+
+
+    .result-card {
+
+      background: linear-gradient(135deg, white, #f8fafc);
+
+      border-radius: var(--border-radius); padding: 2rem; text-align: center;
+
+      box-shadow: var(--shadow-hover); border: 2px solid transparent;
+
+      background-clip: padding-box; position: relative; margin: 2rem 0;
+
+    }
+
+    .result-card::before {
+
+      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+
+      background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+
+      border-radius: var(--border-radius); padding: 2px; z-index: -1; margin: -2px;
+
+    }
+
+    .result-text { font-size: 1.4rem; font-weight: 600; color: var(--text-color); margin: 0; }
+
+    .result-grade {
+
+      font-size: 2.5rem; font-weight: 800;
+
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+
+      background-clip: text; margin: 0;
+
+    }
+
+
+
+    .footer {
+
+      background: linear-gradient(135deg, var(--dark-color), #1a202c);
+
+      color: white; text-align: center; padding: 2rem 0; margin-top: 2rem;
+
+    }
+
+    .footer a { color: var(--accent-color); text-decoration: none; font-weight: 600; transition: var(--transition); }
+
+    .footer a:hover { color: white; text-shadow: 0 0 10px var(--accent-color); }
+
+
+
+    @media (max-width: 768px) {
+
+      body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 0; padding: 0; }
+
+      .main-container { margin: 10px; padding: 15px; border-radius: 12px; }
+
+      h1 { font-size: 1.6rem; } h3 { font-size: 1.0rem; } h4 { font-size: 0.9rem; margin-bottom: 1rem; }
+
+      .control-card .card-body { padding: 0.75rem; }
+
+      .form-select { padding: 0.5rem 2rem 0.5rem 0.7rem; font-size: 0.8rem; }
+
+      .table thead th, .table tbody td { padding: 0.5rem 0.25rem; font-size: 0.75rem; word-break: break-word; }
+
+      .form-control { padding: 0.4rem; font-size: 0.75rem; min-width: 50px; }
+
+      .table th:first-child, .table td:first-child { width: 55px !important; }
+
+      .table td:nth-child(2) { min-width: 80px; }
+
+      .toggle-label { display: none; }
+
+      .table th:nth-child(3), .table td:nth-child(3),
+
+      .table th:nth-child(6), .table td:nth-child(6),
+
+      .table th:nth-child(7), .table td:nth-child(7) { display: none; }
+
+      .toggle-switch { width: 44px; height: 24px; }
+
+      .slider:before { height: 16px; width: 16px; }
+
+      input:checked + .slider:before { transform: translateX(20px); }
+
+      .exam-toggle { width: 26px; height: 26px; font-size: 0.9rem; padding: 0.3rem; }
+
+      .exam-toggle-container input.form-control { max-width: calc(100% - 30px); }
+
+      .result-card { padding: 1rem; margin: 1rem 0; }
+
+      .result-text { font-size: 1.1rem; } .result-grade { font-size: 1.8rem; }
+
+      .footer { padding: 1rem 0; margin-top: 1rem; }
+
+    }
+
+
+
+    @media (min-width: 992px) {
+
+      .main-container { margin: 30px auto; max-width: 95%; }
+
+      .table { font-size: 1rem; }
+
+      .control-card:hover { transform: translateY(-3px); }
+
+    }
+
+    @media (min-width: 1400px) { .main-container { max-width: 85%; } }
+
+
+
+    .result-card { animation: slideUp 0.5s ease-out; }
+
+    @keyframes slideUp {
+
+      from { opacity: 0; transform: translateY(20px); }
+
+      to { opacity: 1; transform: translateY(0); }
+
+    }
+
+    .form-control:focus, .form-select:focus { transform: translateY(-1px); }
+
+    /* .exam-disabled removed, relying on input:disabled and .exam-disabled::after for visual cue */
+
+    .toggle-container:hover .slider { box-shadow: inset 0 2px 4px rgba(0,0,0,0.15), 0 0 10px rgba(102,126,234,0.2); }
+
+  </style>
+
+</head>
+
+
+
+<body>
+
+  <div id="app">
+
+    <div class="main-container">
+
+      <div class="container">
+
+        <h1>University Mohamed Khider Biskra</h1>
+
+        <h3>Department of English Language and Literature</h3>
+
+        <h4>Grade Calculator for 1st & 2nd Year LMD</h4>
+
+
+
+        <div class="row mb-4">
+
+          <div class="col-md-6 mb-3 mb-md-0">
+
+            <div class="control-card">
+
+              <div class="card-body">
+
+                <div class="d-flex align-items-center justify-content-between">
+
+                  <label class="mb-0 me-2 fw-semibold">Evaluation Mode:</label>
+
+                  <select v-model="weighting" class="form-select w-auto">
+
+                    <option value="40-60">40% TD - 60% Exam</option>
+
+                    <option value="50-50">50% TD - 50% Exam</option>
+
+                  </select>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <div class="control-card">
+
+              <div class="card-body">
+
+                <div class="d-flex align-items-center justify-content-between">
+
+                  <label class="mb-0 me-2 fw-semibold">Module Names:</label>
+
+                  <select v-model="language" class="form-select w-auto">
+
+                    <option value="en">English</option>
+
+                    <option value="fr">Français</option>
+
+                  </select>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="table-container">
+
+          <div class="table-responsive">
+
+            <table class="table mb-0">
+
+              <thead>
+
+                <tr>
+
+                  <th style="width: 100px;">Status</th>
+
+                  <th>Module</th>
+
+                  <th style="width: 70px;">Coef</th>
+
+                  <th style="width: 120px;">TD Grade</th>
+
+                  <th style="width: 150px;">Exam Grade <i class="bi bi-info-circle ms-1" title="Click the X button to disable exam for a module"></i></th>
+
+                  <th style="width: 120px;">Module Grade</th>
+
+                  <th style="width: 120px;">Unit Grade</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr class="unit-1" :class="{'disabled-row': studySkillsExcluded}">
+
+                  <td><div class="toggle-container"><label class="toggle-switch"><input type="checkbox" v-model="studySkillsExcluded"><span class="slider"></span></label><span class="toggle-label">{{ studySkillsExcluded ? 'Off' : 'On' }}</span></div></td>
+
+                  <td class="text-start fw-medium">{{ moduleNames.studySkills }}</td>
+
+                  <td class="fw-semibold">2</td>
+
+                  <td><input type="number" v-model="studySkillsTD" min="0" max="20" placeholder="0-20" class="form-control" :disabled="studySkillsExcluded"></td>
+
+                  <td>
+
+                    <div class="exam-toggle-container" :class="{'exam-disabled': studySkillsExcluded || studySkillsNoExam}"> 
+
+                      <input type="number" v-model="studySkillsExam" min="0" max="20" placeholder="0-20" class="form-control" :disabled="studySkillsExcluded || studySkillsNoExam">
+
+                      <button class="exam-toggle" :class="{'disabled': studySkillsExcluded, 'active': studySkillsNoExam && !studySkillsExcluded}" @click="!studySkillsExcluded && (studySkillsNoExam = !studySkillsNoExam)" :title="studySkillsNoExam ? 'Enable exam grade' : 'Disable exam grade'"><i class="bi bi-x-lg"></i></button>
+
+                    </div>
+
+                  </td>
+
+                  <td class="fw-semibold">{{ studySkillsModuleGrade.toFixed(2) }}</td>
+
+                  <td rowspan="3" class="fw-bold text-primary" :class="{'unit-grade-specific-disabled': unit1AllModulesDisabled}">{{ unit1Grade.toFixed(2) }}</td>
+
+                </tr>
+
+                <tr class="unit-1" :class="{'disabled-row': readingExcluded}">
+
+                  <td><div class="toggle-container"><label class="toggle-switch"><input type="checkbox" v-model="readingExcluded"><span class="slider"></span></label><span class="toggle-label">{{ readingExcluded ? 'Off' : 'On' }}</span></div></td>
+
+                  <td class="text-start fw-medium">{{ moduleNames.reading }}</td>
+
+                  <td class="fw-semibold">2</td>
+
+                  <td><input type="number" v-model="readingTD" min="0" max="20" placeholder="0-20" class="form-control" :disabled="readingExcluded"></td>
+
+                  <td>
+
+                    <div class="exam-toggle-container" :class="{'exam-disabled': readingExcluded || readingNoExam}">
+
+                      <input type="number" v-model="readingExam" min="0" max="20" placeholder="0-20" class="form-control" :disabled="readingExcluded || readingNoExam">
+
+                      <button class="exam-toggle" :class="{'disabled': readingExcluded, 'active': readingNoExam && !readingExcluded}" @click="!readingExcluded && (readingNoExam = !readingNoExam)" :title="readingNoExam ? 'Enable exam grade' : 'Disable exam grade'"><i class="bi bi-x-lg"></i></button>
+
+                    </div>
+
+                  </td>
+
+                  <td class="fw-semibold">{{ readingModuleGrade.toFixed(2) }}</td>
+
+                </tr>
+
+                <tr class="unit-1" :class="{'disabled-row': ictExcluded}">
+
+                  <td><div class="toggle-container"><label class="toggle-switch"><input type="checkbox" v-model="ictExcluded"><span class="slider"></span></label><span class="toggle-label">{{ ictExcluded ? 'Off' : 'On' }}</span></div></td>
+
+                  <td class="text-start fw-medium">{{ moduleNames.ict }}</td>
+
+                  <td class="fw-semibold">1</td>
+
+                  <td><input type="number" v-model="ictTD" min="0" max="20" placeholder="0-20" class="form-control" :disabled="ictExcluded"></td>
+
+                  <td>
+
+                    <div class="exam-toggle-container" :class="{'exam-disabled': ictExcluded || ictNoExam}">
+
+                      <input type="number" v-model="ictExam" min="0" max="20" placeholder="0-20" class="form-control" :disabled="ictExcluded || ictNoExam">
+
+                      <button class="exam-toggle" :class="{'disabled': ictExcluded, 'active': ictNoExam && !ictExcluded}" @click="!ictExcluded && (ictNoExam = !ictNoExam)" :title="ictNoExam ? 'Enable exam grade' : 'Disable exam grade'"><i class="bi bi-x-lg"></i></button>
+
+                    </div>
+
+                  </td>
+
+                  <td class="fw-semibold">{{ ictModuleGrade.toFixed(2) }}</td>
+
+                </tr>
+
+                <tr class="unit-2" :class="{'disabled-row': listeningSpeakingExcluded}">
+
+                  <td><div class="toggle-container"><label class="toggle-switch"><input type="checkbox" v-model="listeningSpeakingExcluded"><span class="slider"></span></label><span class="toggle-label">{{ listeningSpeakingExcluded ? 'Off' : 'On' }}</span></div></td>
+
+                  <td class="text-start fw-medium">{{ moduleNames.listeningSpeaking }}</td>
+
+                  <td class="fw-semibold">2</td>
+
+                  <td><input type="number" v-model="listeningSpeakingTD" min="0" max="20" placeholder="0-20" class="form-control" :disabled="listeningSpeakingExcluded"></td>
+
+                  <td>
+
+                    <div class="exam-toggle-container" :class="{'exam-disabled': listeningSpeakingExcluded || listeningSpeakingNoExam}">
+
+                      <input type="number" v-model="listeningSpeakingExam" min="0" max="20" placeholder="0-20" class="form-control" :disabled="listeningSpeakingExcluded || listeningSpeakingNoExam">
+
+                      <button class="exam-toggle" :class="{'disabled': listeningSpeakingExcluded, 'active': listeningSpeakingNoExam && !listeningSpeakingExcluded}" @click="!listeningSpeakingExcluded && (listeningSpeakingNoExam = !listeningSpeakingNoExam)" :title="listeningSpeakingNoExam ? 'Enable exam grade' : 'Disable exam grade'"><i class="bi bi-x-lg"></i></button>
+
+                    </div>
+
+                  </td>
+
+                  <td class="fw-semibold">{{ listeningSpeakingModuleGrade.toFixed(2) }}</td>
+
+                  <td rowspan="2" class="fw-bold text-primary" :class="{'unit-grade-specific-disabled': unit2AllModulesDisabled}">{{ unit2Grade.toFixed(2) }}</td>
+
+                </tr>
+
+                <tr class="unit-2" :class="{'disabled-row': writingExcluded}">
+
+                  <td><div class="toggle-container"><label class="toggle-switch"><input type="checkbox" v-model="writingExcluded"><span class="slider"></span></label><span class="toggle-label">{{ writingExcluded ? 'Off' : 'On' }}</span></div></td>
+
+                  <td class="text-start fw-medium">{{ moduleNames.writing }}</td>
+
+                  <td class="fw-semibold">2</td>
+
+                  <td><input type="number" v-model="writingTD" min="0" max="20" placeholder="0-20" class="form-control" :disabled="writingExcluded"></td>
+
+                  <td>
+
+                    <div class="exam-toggle-container" :class="{'exam-disabled': writingExcluded || writingNoExam}">
+
+                      <input type="number" v-model="writingExam" min="0" max="20" placeholder="0-20" class="form-control" :disabled="writingExcluded || writingNoExam">
+
+                      <button class="exam-toggle" :class="{'disabled': writingExcluded, 'active': writingNoExam && !writingExcluded}" @click="!writingExcluded && (writingNoExam = !writingNoExam)" :title="writingNoExam ? 'Enable exam grade' : 'Disable exam grade'"><i class="bi bi-x-lg"></i></button>
+
+                    </div>
+
+                  </td>
+
+                  <td class="fw-semibold">{{ writingModuleGrade.toFixed(2) }}</td>
+
+                </tr>
+
+                <tr class="unit-3" :class="{'disabled-row': linguisticsPhoneticsExcluded}">
+
+                  <td><div class="toggle-container"><label class="toggle-switch"><input type="checkbox" v-model="linguisticsPhoneticsExcluded"><span class="slider"></span></label><span class="toggle-label">{{ linguisticsPhoneticsExcluded ? 'Off' : 'On' }}</span></div></td>
+
+                  <td class="text-start fw-medium">{{ moduleNames.linguisticsPhonetics }}</td>
+
+                  <td class="fw-semibold">2</td>
+
+                  <td><input type="number" v-model="linguisticsPhoneticsTD" min="0" max="20" placeholder="0-20" class="form-control" :disabled="linguisticsPhoneticsExcluded"></td>
+
+                  <td>
+
+                    <div class="exam-toggle-container" :class="{'exam-disabled': linguisticsPhoneticsExcluded || linguisticsPhoneticsNoExam}">
+
+                      <input type="number" v-model="linguisticsPhoneticsExam" min="0" max="20" placeholder="0-20" class="form-control" :disabled="linguisticsPhoneticsExcluded || linguisticsPhoneticsNoExam">
+
+                      <button class="exam-toggle" :class="{'disabled': linguisticsPhoneticsExcluded, 'active': linguisticsPhoneticsNoExam && !linguisticsPhoneticsExcluded}" @click="!linguisticsPhoneticsExcluded && (linguisticsPhoneticsNoExam = !linguisticsPhoneticsNoExam)" :title="linguisticsPhoneticsNoExam ? 'Enable exam grade' : 'Disable exam grade'"><i class="bi bi-x-lg"></i></button>
+
+                    </div>
+
+                  </td>
+
+                  <td class="fw-semibold">{{ linguisticsPhoneticsModuleGrade.toFixed(2) }}</td>
+
+                  <td rowspan="2" class="fw-bold text-primary" :class="{'unit-grade-specific-disabled': unit3AllModulesDisabled}">{{ unit3Grade.toFixed(2) }}</td>
+
+                </tr>
+
+                <tr class="unit-3" :class="{'disabled-row': grammarExcluded}">
+
+                  <td><div class="toggle-container"><label class="toggle-switch"><input type="checkbox" v-model="grammarExcluded"><span class="slider"></span></label><span class="toggle-label">{{ grammarExcluded ? 'Off' : 'On' }}</span></div></td>
+
+                  <td class="text-start fw-medium">{{ moduleNames.grammar }}</td>
+
+                  <td class="fw-semibold">2</td>
+
+                  <td><input type="number" v-model="grammarTD" min="0" max="20" placeholder="0-20" class="form-control" :disabled="grammarExcluded"></td>
+
+                  <td>
+
+                    <div class="exam-toggle-container" :class="{'exam-disabled': grammarExcluded || grammarNoExam}">
+
+                      <input type="number" v-model="grammarExam" min="0" max="20" placeholder="0-20" class="form-control" :disabled="grammarExcluded || grammarNoExam">
+
+                      <button class="exam-toggle" :class="{'disabled': grammarExcluded, 'active': grammarNoExam && !grammarExcluded}" @click="!grammarExcluded && (grammarNoExam = !grammarNoExam)" :title="grammarNoExam ? 'Enable exam grade' : 'Disable exam grade'"><i class="bi bi-x-lg"></i></button>
+
+                    </div>
+
+                  </td>
+
+                  <td class="fw-semibold">{{ grammarModuleGrade.toFixed(2) }}</td>
+
+                </tr>
+
+                <tr class="unit-4" :class="{'disabled-row': civilisationExcluded}">
+
+                  <td><div class="toggle-container"><label class="toggle-switch"><input type="checkbox" v-model="civilisationExcluded"><span class="slider"></span></label><span class="toggle-label">{{ civilisationExcluded ? 'Off' : 'On' }}</span></div></td>
+
+                  <td class="text-start fw-medium">{{ moduleNames.civilisation }}</td>
+
+                  <td class="fw-semibold">2</td>
+
+                  <td><input type="number" v-model="civilisationTD" min="0" max="20" placeholder="0-20" class="form-control" :disabled="civilisationExcluded"></td>
+
+                  <td>
+
+                    <div class="exam-toggle-container" :class="{'exam-disabled': civilisationExcluded || civilisationNoExam}">
+
+                      <input type="number" v-model="civilisationExam" min="0" max="20" placeholder="0-20" class="form-control" :disabled="civilisationExcluded || civilisationNoExam">
+
+                      <button class="exam-toggle" :class="{'disabled': civilisationExcluded, 'active': civilisationNoExam && !civilisationExcluded}" @click="!civilisationExcluded && (civilisationNoExam = !civilisationNoExam)" :title="civilisationNoExam ? 'Enable exam grade' : 'Disable exam grade'"><i class="bi bi-x-lg"></i></button>
+
+                    </div>
+
+                  </td>
+
+                  <td class="fw-semibold">{{ civilisationModuleGrade.toFixed(2) }}</td>
+
+                  <td class="fw-bold text-primary">{{ unit4Grade.toFixed(2) }}</td>
+
+                </tr>
+
+                <tr class="unit-4" :class="{'disabled-row': literaryTextsExcluded}">
+
+                  <td><div class="toggle-container"><label class="toggle-switch"><input type="checkbox" v-model="literaryTextsExcluded"><span class="slider"></span></label><span class="toggle-label">{{ literaryTextsExcluded ? 'Off' : 'On' }}</span></div></td>
+
+                  <td class="text-start fw-medium">{{ moduleNames.literaryTexts }}</td>
+
+                  <td class="fw-semibold">1</td>
+
+                  <td><input type="number" v-model="literaryTextsTD" min="0" max="20" placeholder="0-20" class="form-control" :disabled="literaryTextsExcluded"></td>
+
+                  <td>
+
+                    <div class="exam-toggle-container" :class="{'exam-disabled': literaryTextsExcluded || literaryTextsNoExam}">
+
+                      <input type="number" v-model="literaryTextsExam" min="0" max="20" placeholder="0-20" class="form-control" :disabled="literaryTextsExcluded || literaryTextsNoExam">
+
+                      <button class="exam-toggle" :class="{'disabled': literaryTextsExcluded, 'active': literaryTextsNoExam && !literaryTextsExcluded}" @click="!literaryTextsExcluded && (literaryTextsNoExam = !literaryTextsNoExam)" :title="literaryTextsNoExam ? 'Enable exam grade' : 'Disable exam grade'"><i class="bi bi-x-lg"></i></button>
+
+                    </div>
+
+                  </td>
+
+                  <td class="fw-semibold">{{ literaryTextsModuleGrade.toFixed(2) }}</td>
+
+                  <td class="fw-bold text-primary">{{ unit5Grade.toFixed(2) }}</td>
+
+                </tr>
+
+                <tr class="unit-4" :class="{'disabled-row': foreignLanguageExcluded}">
+
+                  <td><div class="toggle-container"><label class="toggle-switch"><input type="checkbox" v-model="foreignLanguageExcluded"><span class="slider"></span></label><span class="toggle-label">{{ foreignLanguageExcluded ? 'Off' : 'On' }}</span></div></td>
+
+                  <td class="text-start fw-medium">{{ moduleNames.foreignLanguage }}</td>
+
+                  <td class="fw-semibold">1</td>
+
+                  <td><input type="number" v-model="foreignLanguageTD" min="0" max="20" placeholder="0-20" class="form-control" :disabled="foreignLanguageExcluded"></td>
+
+                  <td>
+
+                    <div class="exam-toggle-container" :class="{'exam-disabled': foreignLanguageExcluded || foreignLanguageNoExam}">
+
+                      <input type="number" v-model="foreignLanguageExam" min="0" max="20" placeholder="0-20" class="form-control" :disabled="foreignLanguageExcluded || foreignLanguageNoExam">
+
+                      <button class="exam-toggle" :class="{'disabled': foreignLanguageExcluded, 'active': foreignLanguageNoExam && !foreignLanguageExcluded}" @click="!foreignLanguageExcluded && (foreignLanguageNoExam = !foreignLanguageNoExam)" :title="foreignLanguageNoExam ? 'Enable exam grade' : 'Disable exam grade'"><i class="bi bi-x-lg"></i></button>
+
+                    </div>
+
+                  </td>
+
+                  <td class="fw-semibold">{{ foreignLanguageModuleGrade.toFixed(2) }}</td>
+
+                  <td class="fw-bold text-primary">{{ unit6Grade.toFixed(2) }}</td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="result-card">
+
+          <p class="result-text">Your overall grade is:</p>
+
+          <p class="result-grade">{{ overallGrade.toFixed(2) }}</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <footer class="footer">
+
+      <div class="container text-center">
+
+        <p class="mb-0">&copy; {{ currentYear }} - Designed with ❤️ by <a href="https://t.me/SalahDev" target="_blank">Salah Dev</a></p>
+
+      </div>
+
+    </footer>
+
+  </div>
+
+
+
+  <script>
+
+    const { createApp, ref, computed } = Vue;
+
+    createApp({
+
+      setup() {
+
+        const language = ref('en'); 
+
+        const currentYear = computed(() => new Date().getFullYear());
+
+        const moduleNames = computed(() => {
+
+          if (language.value === 'en') {
+
+            return {
+
+              studySkills: 'Study Skills', reading: 'Reading', ict: 'ICT',
+
+              listeningSpeaking: 'Listening & Speaking', writing: 'Writing',
+
+              linguisticsPhonetics: 'Linguistics & Phonetics', grammar: 'Grammar',
+
+              civilisation: 'Civilisation of the language', literaryTexts: 'Literary Texts', foreignLanguage: 'Foreign Language',
+
+            };
+
+          } else {
+
+            return {
+
+              studySkills: 'Techniques du Travail Universitaire', reading: 'Lecture et Étude de Textes', ict: 'TIC et e-Learning',
+
+              listeningSpeaking: 'Compréhension et Expression Orales', writing: 'Compréhension et Expression Écrites',
+
+              linguisticsPhonetics: 'Linguistique et Phonétique', grammar: 'Grammaire de la langue D\'étude',
+
+              civilisation: 'Civilisations de la Langue D\'étude', literaryTexts: 'Littératures de la langue D\'étude', foreignLanguage: 'Langue Étrangère',
+
+            };
+
+          }
+
+        });
+
+        const weighting = ref('40-60');
+
+        const studySkillsTD = ref(''); const studySkillsExam = ref(''); const studySkillsExcluded = ref(false); const studySkillsNoExam = ref(false);
+
+        const readingTD = ref(''); const readingExam = ref(''); const readingExcluded = ref(false); const readingNoExam = ref(false);
+
+        const ictTD = ref(''); const ictExam = ref(''); const ictExcluded = ref(false); const ictNoExam = ref(false);
+
+        const listeningSpeakingTD = ref(''); const listeningSpeakingExam = ref(''); const listeningSpeakingExcluded = ref(false); const listeningSpeakingNoExam = ref(false);
+
+        const writingTD = ref(''); const writingExam = ref(''); const writingExcluded = ref(false); const writingNoExam = ref(false);
+
+        const linguisticsPhoneticsTD = ref(''); const linguisticsPhoneticsExam = ref(''); const linguisticsPhoneticsExcluded = ref(false); const linguisticsPhoneticsNoExam = ref(false);
+
+        const grammarTD = ref(''); const grammarExam = ref(''); const grammarExcluded = ref(false); const grammarNoExam = ref(false);
+
+        const civilisationTD = ref(''); const civilisationExam = ref(''); const civilisationExcluded = ref(false); const civilisationNoExam = ref(false);
+
+        const literaryTextsTD = ref(''); const literaryTextsExam = ref(''); const literaryTextsExcluded = ref(false); const literaryTextsNoExam = ref(false);
+
+        const foreignLanguageTD = ref(''); const foreignLanguageExam = ref(''); const foreignLanguageExcluded = ref(false); const foreignLanguageNoExam = ref(false);
+
+        const coefficients = {
+
+          studySkills: 2, reading: 2, ict: 1, listeningSpeaking: 2, writing: 2,
+
+          linguisticsPhonetics: 2, grammar: 2, civilisation: 2, literaryTexts: 1, foreignLanguage: 1,
+
+        };
+
+        const calculateModuleGrade = (td, exam, excluded, noExam) => {
+
+          const tdVal = parseFloat(td) || 0; const examVal = parseFloat(exam) || 0;
+
+          if (excluded) return 0; if (noExam) return tdVal;
+
+          const tdWeight = weighting.value === '40-60' ? 0.4 : 0.5;
+
+          const examWeight = weighting.value === '40-60' ? 0.6 : 0.5;
+
+          return (tdVal * tdWeight) + (examVal * examWeight);
+
+        };
+
+        const studySkillsModuleGrade = computed(() => calculateModuleGrade(studySkillsTD.value, studySkillsExam.value, studySkillsExcluded.value, studySkillsNoExam.value));
+
+        const readingModuleGrade = computed(() => calculateModuleGrade(readingTD.value, readingExam.value, readingExcluded.value, readingNoExam.value));
+
+        const ictModuleGrade = computed(() => calculateModuleGrade(ictTD.value, ictExam.value, ictExcluded.value, ictNoExam.value));
+
+        const listeningSpeakingModuleGrade = computed(() => calculateModuleGrade(listeningSpeakingTD.value, listeningSpeakingExam.value, listeningSpeakingExcluded.value, listeningSpeakingNoExam.value));
+
+        const writingModuleGrade = computed(() => calculateModuleGrade(writingTD.value, writingExam.value, writingExcluded.value, writingNoExam.value));
+
+        const linguisticsPhoneticsModuleGrade = computed(() => calculateModuleGrade(linguisticsPhoneticsTD.value, linguisticsPhoneticsExam.value, linguisticsPhoneticsExcluded.value, linguisticsPhoneticsNoExam.value));
+
+        const grammarModuleGrade = computed(() => calculateModuleGrade(grammarTD.value, grammarExam.value, grammarExcluded.value, grammarNoExam.value));
+
+        const civilisationModuleGrade = computed(() => calculateModuleGrade(civilisationTD.value, civilisationExam.value, civilisationExcluded.value, civilisationNoExam.value));
+
+        const literaryTextsModuleGrade = computed(() => calculateModuleGrade(literaryTextsTD.value, literaryTextsExam.value, literaryTextsExcluded.value, literaryTextsNoExam.value));
+
+        const foreignLanguageModuleGrade = computed(() => calculateModuleGrade(foreignLanguageTD.value, foreignLanguageExam.value, foreignLanguageExcluded.value, foreignLanguageNoExam.value));
+
+        const unit1AllModulesDisabled = computed(() => studySkillsExcluded.value && readingExcluded.value && ictExcluded.value);
+
+        const unit2AllModulesDisabled = computed(() => listeningSpeakingExcluded.value && writingExcluded.value);
+
+        const unit3AllModulesDisabled = computed(() => linguisticsPhoneticsExcluded.value && grammarExcluded.value);
+
+        const unit1Grade = computed(() => {
+
+          let total = 0, totalCoef = 0;
+
+          if (!studySkillsExcluded.value) { total += studySkillsModuleGrade.value * coefficients.studySkills; totalCoef += coefficients.studySkills; }
+
+          if (!readingExcluded.value) { total += readingModuleGrade.value * coefficients.reading; totalCoef += coefficients.reading; }
+
+          if (!ictExcluded.value) { total += ictModuleGrade.value * coefficients.ict; totalCoef += coefficients.ict; }
+
+          return totalCoef > 0 ? total / totalCoef : 0; 
+
+        });
+
+        const unit2Grade = computed(() => {
+
+          let total = 0, totalCoef = 0;
+
+          if (!listeningSpeakingExcluded.value) { total += listeningSpeakingModuleGrade.value * coefficients.listeningSpeaking; totalCoef += coefficients.listeningSpeaking; }
+
+          if (!writingExcluded.value) { total += writingModuleGrade.value * coefficients.writing; totalCoef += coefficients.writing; }
+
+          return totalCoef > 0 ? total / totalCoef : 0;
+
+        });
+
+        const unit3Grade = computed(() => {
+
+          let total = 0, totalCoef = 0;
+
+          if (!linguisticsPhoneticsExcluded.value) { total += linguisticsPhoneticsModuleGrade.value * coefficients.linguisticsPhonetics; totalCoef += coefficients.linguisticsPhonetics; }
+
+          if (!grammarExcluded.value) { total += grammarModuleGrade.value * coefficients.grammar; totalCoef += coefficients.grammar; }
+
+          return totalCoef > 0 ? total / totalCoef : 0;
+
+        });
+
+        const unit4Grade = computed(() => !civilisationExcluded.value ? civilisationModuleGrade.value : 0);
+
+        const unit5Grade = computed(() => !literaryTextsExcluded.value ? literaryTextsModuleGrade.value : 0);
+
+        const unit6Grade = computed(() => !foreignLanguageExcluded.value ? foreignLanguageModuleGrade.value : 0);
+
+        const overallGrade = computed(() => {
+
+          let total = 0, totalCoef = 0;
+
+          if (!studySkillsExcluded.value) { total += studySkillsModuleGrade.value * coefficients.studySkills; totalCoef += coefficients.studySkills; }
+
+          if (!readingExcluded.value) { total += readingModuleGrade.value * coefficients.reading; totalCoef += coefficients.reading; }
+
+          if (!ictExcluded.value) { total += ictModuleGrade.value * coefficients.ict; totalCoef += coefficients.ict; }
+
+          if (!listeningSpeakingExcluded.value) { total += listeningSpeakingModuleGrade.value * coefficients.listeningSpeaking; totalCoef += coefficients.listeningSpeaking; }
+
+          if (!writingExcluded.value) { total += writingModuleGrade.value * coefficients.writing; totalCoef += coefficients.writing; }
+
+          if (!linguisticsPhoneticsExcluded.value) { total += linguisticsPhoneticsModuleGrade.value * coefficients.linguisticsPhonetics; totalCoef += coefficients.linguisticsPhonetics; }
+
+          if (!grammarExcluded.value) { total += grammarModuleGrade.value * coefficients.grammar; totalCoef += coefficients.grammar; }
+
+          if (!civilisationExcluded.value) { total += civilisationModuleGrade.value * coefficients.civilisation; totalCoef += coefficients.civilisation; }
+
+          if (!literaryTextsExcluded.value) { total += literaryTextsModuleGrade.value * coefficients.literaryTexts; totalCoef += coefficients.literaryTexts; }
+
+          if (!foreignLanguageExcluded.value) { total += foreignLanguageModuleGrade.value * coefficients.foreignLanguage; totalCoef += coefficients.foreignLanguage; }
+
+          return totalCoef > 0 ? total / totalCoef : 0;
+
+        });
+
+        return {
+
+          language, moduleNames, weighting,
+
+          studySkillsTD, studySkillsExam, studySkillsExcluded, studySkillsNoExam,
+
+          readingTD, readingExam, readingExcluded, readingNoExam,
+
+          ictTD, ictExam, ictExcluded, ictNoExam,
+
+          listeningSpeakingTD, listeningSpeakingExam, listeningSpeakingExcluded, listeningSpeakingNoExam,
+
+          writingTD, writingExam, writingExcluded, writingNoExam,
+
+          linguisticsPhoneticsTD, linguisticsPhoneticsExam, linguisticsPhoneticsExcluded, linguisticsPhoneticsNoExam,
+
+          grammarTD, grammarExam, grammarExcluded, grammarNoExam,
+
+          civilisationTD, civilisationExam, civilisationExcluded, civilisationNoExam,
+
+          literaryTextsTD, literaryTextsExam, literaryTextsExcluded, literaryTextsNoExam,
+
+          foreignLanguageTD, foreignLanguageExam, foreignLanguageExcluded, foreignLanguageNoExam,
+
+          studySkillsModuleGrade, readingModuleGrade, ictModuleGrade,
+
+          listeningSpeakingModuleGrade, writingModuleGrade,
+
+          linguisticsPhoneticsModuleGrade, grammarModuleGrade,
+
+          civilisationModuleGrade, literaryTextsModuleGrade, foreignLanguageModuleGrade,
+
+          unit1Grade, unit2Grade, unit3Grade, unit4Grade, unit5Grade, unit6Grade,
+
+          overallGrade, currentYear,
+
+          unit1AllModulesDisabled, unit2AllModulesDisabled, unit3AllModulesDisabled,
+
+        };
+
+      },
+
+    }).mount('#app');
+
+  </script>
+
+</body>
+
+                    </html>
